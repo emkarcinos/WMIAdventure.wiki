@@ -1,0 +1,1 @@
+Organizacja kodu projektu.
