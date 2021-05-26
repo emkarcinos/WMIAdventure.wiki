@@ -1,0 +1,1 @@
+Backend tworzony w [django-rest-framework](https://www.django-rest-framework.org/).
