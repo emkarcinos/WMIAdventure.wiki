@@ -1,12 +1,11 @@
 [[Home]]
-
+- [[Struktura Repozytorium]]
 [Contributing - Wkład w rozwój](Contributing)
 
 [[Instalacja]]
 
 Dokumentacja
 
-- [[Struktura Repozytorium]]
 - [[API]]
 - [[Backend]]
 - [[Frontend]]
