@@ -27,7 +27,7 @@ Pobieranie karty z Decku odbywa się w dokładnie ten sam sposób co pobieranie 
 
 ### Aktywacja efektów
 [[images/backend/diagrams/activate_effect.svg]]
-Dla każdego efektu wykonujemy metodę `activate(current_player, opponent, turnsQueue)` W środku metody wybierany jest cel - efekty mogą działać zarówno na przeciwnika, jak i na gracza, a następnie metoda abstrakcyjna `on_activation(target, turns_queue)` (Więcej w sekcji "**Podmoduł Efektów**" niżej)
+Dla każdego efektu wykonujemy metodę `activate(current_player, opponent, turnsQueue)` W środku metody wybierany jest cel - efekty mogą działać zarówno na przeciwnika, jak i na gracza, a następnie metoda abstrakcyjna `on_activation(target, turns_queue)` (Więcej w sekcji [Podmoduł Efektów](https://github.com/emkarcinos/WMIAdventure/wiki/Battle#podmodu%C5%82-efekt%C3%B3W) )
 
 ## Zapis ruchu w `ProcessRecorder`
 Po wykonaniu efektów, stany obu graczy mogły ulec zmianie. Przekazujemy te dwa obiekty w ProcessRecordera w metodzie `record_turn(attacker, defender)`.
