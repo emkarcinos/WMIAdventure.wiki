@@ -6,7 +6,7 @@
 
 Dokumentacja
 
-- [Struktura Repozytorium](Struktura Repozytorium)
+- [[Struktura Repozytorium]]
 - [[API]]
 - [[Backend]]
 - [[Frontend]]
