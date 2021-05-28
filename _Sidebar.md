@@ -6,7 +6,7 @@
 
 Dokumentacja
 
-- [Organizacja Projektu](Organizacja_Projektu)
+- [Struktura Repozytorium](Struktura_Repozytorium)
 - [[API]]
 - [[Backend]]
 - [[Frontend]]
