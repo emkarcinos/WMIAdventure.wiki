@@ -1,3 +1,54 @@
+# Uruchamianie
+## Z użyciem Dockera
+
+Budowanie:
+```cmd
+docker build -t wmiadventure_backend .
+```
+Jeżeli chcemy podłączyć się do serwera bazodanowego hostowanego na Azure możemy przekazać dodatkowe argumenty:
+```cmd
+docker build -t wmiadventure_backend . --build-arg DB_SOURCE=AZURE --build-arg DB_PASSWD=haslo_do_azure_db
+```
+
+Uruchamianie:
+```cmd
+docker run wmiadventure_backend
+```
+Uruchomi serwer na localhost:8000
+
+## Bez Dockera
+Wymagania:
+```
+python: >= 3.9
+```
+Instalujemy zależności do Pythona:
+```cmd
+cd WMIAdventure/backend
+pip install -r requirements.txt
+```
+
+Inicjalizujemy bazę danych i uruchamiamy serwer:
+```cmd
+cd WMIAdventure_backend
+python manage.py migrate
+python manage.py runserver 0.0.0.0:8000
+```
+Uruchomi server na localhost:8000.
+
+Jeżeli chcemy skorzystać z zewnętrznej bazy danych AZURE, to musimy ustawić zmienne środowiskowe:
+
+Linux:
+```bash
+export DB_SOURCE=AZURE
+export DB_PASSWD=haslo_do_azure_db
+```
+
+Windows/Powershell
+```powershell
+Set-Variable -Name "DB_SOURCE" -Value "AZURE"
+Set-Variable -Name "DB_PASSWD" -Value "haslo_do_azure_db"
+```
+
 # Techonolgie
 Do tworzenia systemu backendowego wykorzystujemy język [Python3](https://www.python.org) z techologiami [Django](https://www.djangoproject.com) i [django-rest-framework](https://www.django-rest-framework.org/). Całość opakowana jest w kontener *Dockera*. Więcej informacji o zależnościach znajdziemy w pliku [requirements.txt](https://github.com/emkarcinos/WMIAdventure/blob/main/WMIAdventure/backend/requirements.txt)
 
