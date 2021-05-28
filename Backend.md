@@ -17,16 +17,16 @@ Wszystkie diagramy, dokumenty programistyczne przechowujemy w tym folderze, podz
 # Moduły
 TODO: Każdy z tych modułów powinien mieć odnośnik do dokumentacji ze Sphinxa w przyszłości.
 
-## IngameUsers
+## [[IngameUsers]]
 Nazwa tego modułu jest trochę niefortunna, miała na celu jasno odróżnić ten moduł od modułu *Users*, powinna nazywać się po prostu **Profiles** (Django w dużej mierze bazuje na nazwie, wymaga dużo zmian). Każdy użytkownik na profil i wiele danych, które go dotyczą. Wszystkie te informacje powinny znaleźć się w tej appce.
 
-## Battle
-Moduł odpowiedzialny za realizacje pojedynków między graczami. Poza samymi modelami i widokami jest tutaj dużo logiki biznesowej która opisuje przebieg pojedynków i tłumaczy klasy modelowe na klasy business logic, żeby wykonywać na nich operacje. Znajdują się tu efekty kart, pętla walki, kolejka ruchów, buffy. Dokładny przebieg pojedynków opisany jest w [[Logika Battle]].
+## [[Battle]]
+Moduł odpowiedzialny za realizacje pojedynków między graczami. Poza samymi modelami i widokami jest tutaj dużo logiki biznesowej która opisuje przebieg pojedynków i tłumaczy klasy modelowe na klasy business logic, żeby wykonywać na nich operacje. Znajdują się tu efekty kart, pętla walki, kolejka ruchów, buffy.
 
-### Testowanie
+### [[Testowanie]]
 Do testów powstała klasa Creator, która tworzy wiele obiektów potrzebnych do testów. Przed wykonaniem klasy testowej powinniśmy stworzyć kreator (w metodzie `setUpClass` żeby był dostepny dla całej klasy i usunąć go w `tearDownClass` wykonując metodę `perform_deletion`. Jeżeli tego nie zrobimy, testy nie wyjdą przez błędy w Creatorze.
 
-## Cards
+## [[Cards]]
 Appka przechowująca modele kart.
 
-## Users
+## [[Users]]
