@@ -36,4 +36,4 @@ Ta encja może być rozumiana jako rozszerzone-wiele-do-wielu, tj. wiążemy efe
 - `card_effect` - klucz obcy na `CardEffect`
 - `target` - cel, na który ten efekt zadziała - baza jest ograniczona na dwie wartości - 1, jako cel na gracza i 2 jako cel na przeciwnika.
 - `power` - moc efektu
-- `range` - 'losowość' efektu - ostateczna wartość efektu będzie z przedziału (power - range), (power + range) - więcej w [Battle - Wyliczanie mocy efektu](https://github.com/emkarcinos/WMIAdventure/wiki/Battle#wyliczanie-mocy-efektu)
+- `range` - 'losowość' efektu - ostateczna wartość efektu będzie z przedziału `(power - range), (power + range)` - więcej w [Battle - Wyliczanie mocy efektu](https://github.com/emkarcinos/WMIAdventure/wiki/Battle#wyliczanie-mocy-efektu)
