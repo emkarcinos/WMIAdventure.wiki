@@ -11,5 +11,6 @@ Dokumentacja
 - [[Backend]]
     * [[Battle]]
     * [[Cards]]
+    * [[IngameUsers]]
 - [[Frontend]]
   - [[Stylowanie]]
