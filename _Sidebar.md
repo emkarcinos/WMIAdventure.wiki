@@ -9,7 +9,7 @@ Dokumentacja
 
 - [[API]]
 - [[Backend]]
-    * [[Battle]]
-
+    * [[Battle]
+    * [[Cards]]
 - [[Frontend]]
   - [[Stylowanie]]
