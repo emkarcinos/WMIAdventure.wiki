@@ -10,6 +10,6 @@ Dokumentacja
 - [[API]]
 - [[Backend]]
     * [[Battle]]
-
+    * [[Cards]]
 - [[Frontend]]
   - [[Stylowanie]]
