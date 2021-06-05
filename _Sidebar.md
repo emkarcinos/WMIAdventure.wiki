@@ -14,6 +14,11 @@ Dokumentacja
     * [[IngameUsers]]
 - [[Frontend]]
   - [[Stylowanie]]
-  - [[Pages]]
+  - Pages:
      - [[Komponent CardsCreator]]
+        - Atoms:
+          - [[CardDescribeInputs]]
+          - [[CardDescribePreview]]
+        - Organisms:
+          - [[CardProperties]]
 
