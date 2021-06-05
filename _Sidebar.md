@@ -14,3 +14,6 @@ Dokumentacja
     * [[IngameUsers]]
 - [[Frontend]]
   - [[Stylowanie]]
+  - [[Pages]]
+     - [[Komponent CardsCreator]]
+
