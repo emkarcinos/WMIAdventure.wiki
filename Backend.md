@@ -5,9 +5,15 @@ Budowanie:
 ```cmd
 docker build -t wmiadventure_backend .
 ```
-Jeżeli chcemy podłączyć się do serwera bazodanowego hostowanego na Azure możemy przekazać dodatkowe argumenty:
+Jeżeli chcemy podłączyć się do serwera bazodanowego hostowanego poza naszą maszyną możemy przekazać dodatkowe argumenty:
 ```cmd
-docker build -t wmiadventure_backend . --build-arg DB_SOURCE=AZURE --build-arg DB_PASSWD=haslo_do_azure_db
+DB_ADDRESS=adres - Adres bazy danych PostgreSQL (Inne bazy nie są wspierane)
+DB_PORT - Port bazy danych - domyślnie ustawiony na 5432.
+DB_USER - nazwa użytkownika bazy
+DB_NAME - nazwa bazy
+DB_PASSWD - hasło do bazy
+DJANGO_SECRET - Klucz SECRET_KEY używany do kryptografii w Django
+DJANGO_DEBUG=(True|False) - Tryb DEBUG w Django
 ```
 
 Uruchamianie:
@@ -35,18 +41,16 @@ python manage.py runserver 0.0.0.0:8000
 ```
 Uruchomi server na localhost:8000.
 
-Jeżeli chcemy skorzystać z zewnętrznej bazy danych AZURE, to musimy ustawić zmienne środowiskowe:
+Jeżeli chcemy skorzystać z zewnętrznej bazy danych, to musimy ustawić zmienne środowiskowe (Lista kluczy opisana wyżej w instrukcji dla [Dockera](https://github.com/emkarcinos/WMIAdventure/wiki/Backend/_edit#z-u%C5%BCyciem-dockera):
 
 Linux:
 ```bash
-export DB_SOURCE=AZURE
-export DB_PASSWD=haslo_do_azure_db
+export KLUCZ=WARTOŚĆ
 ```
 
 Windows/Powershell
 ```powershell
-Set-Variable -Name "DB_SOURCE" -Value "AZURE"
-Set-Variable -Name "DB_PASSWD" -Value "haslo_do_azure_db"
+Set-Variable -Name "KLUCZ" -Value "WARTOSC"
 ```
 
 # Techonolgie
