@@ -10,13 +10,18 @@ docker-compose build
 Zbuduje moduły `backend` i `frontend` z ich domyślnymi ustawieniami.
 
 ### Argumenty buildu
-Jeżeli chcemy połączyć się do backendu z poza naszego komputera, lub wykorzystać inną bazę danych, obecna konfiguracja Dockera umożliwia dodanie następnych parametrów na koniec komendy `docker-compose`:
+Jeżeli chcemy połączyć się do backendu z poza naszego komputera, lub wykorzystać inną bazę danych, obecna konfiguracja Dockera umożliwia dodanie następnych parametrów na koniec komendy `docker-compose`: `--build-arg ZMIENNA=WARTOSC`:
 ```
---build-arg API_URL=adres:port - adres backendu - wszystkie requesty wysyłane będą pod ten adres
---build-arg DB_SOURCE=(AZURE|localhost) - wybór bazy danych
---build-arg DB_PASSWD - hasło do bazy AZURE
---build-arg DJANGO_SECRET=sekret_do_django - Klucz SECRET_KEY używany do kryptografii w Django
---build-arg DJANGO_DEBUG=(True|False)
+API_URL=adres:port - Adres backendu - wszystkie requesty wysyłane będą pod ten adres
+```
+```
+DB_ADDRESS=adres - Adres bazy danych PostgreSQL (Inne bazy nie są wspierane)
+DB_PORT - Port bazy danych - domyślnie ustawiony na 5432.
+DB_USER - nazwa użytkownika bazy
+DB_NAME - nazwa bazy
+DB_PASSWD - hasło do bazy
+DJANGO_SECRET - Klucz SECRET_KEY używany do kryptografii w Django
+DJANGO_DEBUG=(True|False) - Tryb DEBUG w Django
 ```
 `--build-arg` powinien być dodawany przed każdym kolejnym parametrem.
 # Uruchamianie
