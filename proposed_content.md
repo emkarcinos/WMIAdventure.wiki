@@ -2,11 +2,21 @@ Moduł odpowiedzialny za obsługę proponowanych karty tworzonych w Edytorze Kar
 
 W przyszłości moduł ten będzie odpowiedzialny także za obsługę proponowanych historii do Trybu Adventure oraz proponowanych pytań do Quizów.
 
-## Spis treści
+# Spis treści
 
-* [Modele](#modele)
-* [Serializery](#serializery)
-* [Widoki](#widoki)
+* [Proponowane karty](#proponowane-karty
+  * [Baza danych](#baza-danych-proponowane-karty)
+  * [Modele](#modele)
+  * [Serializery](#serializery)
+  * [Widoki](#widoki)
+
+# Proponowane karty
+
+## Baza-danych-proponowane-karty 
+
+
+
+[](https://github.com/emkarcinos/WMIAdventure/wiki/Cards#diagram-bazy)
 
 ## Modele
 
