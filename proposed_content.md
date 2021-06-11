@@ -31,6 +31,10 @@ Różni się jedynie następującymi encjami:
 
 ## Modele
 
+Wszystkie modele dziedziczą z bazowych abstrakcyjnych modeli zagnieżdżonych wewnątrz funkcji. By zrozumieć ten mechanizm warto przeczytać tę [sekcję](https://github.com/emkarcinos/WMIAdventure/wiki/Cards#basecardinfo).
+
+**TODO**: osobna sekcja z prostym przykładem tłumaczącym mechanizm
+
 ### `ProposedCardInfo`
 
 ```python
@@ -62,5 +66,43 @@ class ProposedCardLevelEffects(base_card_level_effects_factory(ProposedCard))
 Dziedziczy pola z abstrakcyjnej karty [`BaseCardLevelEffects`](https://github.com/emkarcinos/WMIAdventure/wiki/Cards#basecardleveleffects) tworzonej w funkcji `base_card_level_effects_factory`. (Dlaczego nie dziedziczy po prostu z `BaseCardLevelEffects`? [Wytłumaczone tutaj](https://github.com/emkarcinos/WMIAdventure/wiki/Cards#BaseCardLevelEffects)).
 
 ## Serializery
+
+Tak samo, jak [modele](#modele), serializery dziedziczą z bazowych serializerów zagnieżdżonych w funkcji. Motywacją do użycia tego mechanizmu tworzenia bazowych serializerów jest ponowne użycie kodu stworzonego w module [[Cards]].
+
+### SimpleProposedCardLevelEffectsSerializer
+
+```python
+class SimpleProposedCardLevelEffectsSerializer(base_simple_card_lvl_efcts_ser_factory(ProposedCardLevelEffects)):
+```
+
+Dziedziczy wszystkie reguły serializacji z [BaseSimpleCardLevelEffectsSerializer](#BaseSimpleCardLevelEffectsSerializer).
+
+### SimpleProposedCardSerializer
+
+```python
+class SimpleProposedCardSerializer(base_simple_card_serializer_factory(Card, SimpleProposedCardLevelEffectsSerializer)):
+```
+
+Dziedziczy wszystkie reguły serializacji z [BaseSimpleCardSerializer](#BaseSimpleCardSerializer).
+
+### WholeProposedCardSerializer
+
+```python
+class WholeProposedCardSerializer(base_whole_card_serializer_factory(ProposedCardInfo, SimpleProposedCardSerializer)):
+    """
+    (De)Serializes Card as a whole, packs all the information scattered across many models in one serializer.
+    Information like:
+    - card name
+    - card image
+    - card tooltip
+    - all possible card's levels
+    - all effects on given card's level
+    etc.
+
+    See: base_whole_card_serializer_factory
+    """
+```
+
+Dziedziczy wszystkie reguły serializacji z [BaseWholeCardSerializer](#BaseWholeCardSerializer).
 
 ## Widoki
