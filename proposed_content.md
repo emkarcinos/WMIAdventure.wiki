@@ -12,7 +12,7 @@ W przyszłości moduł ten będzie odpowiedzialny także za obsługę proponowan
 
 # Proponowane karty
 
-## Baza-danych-proponowane-karty 
+## Baza danych - Proponowane karty 
 
 
 
