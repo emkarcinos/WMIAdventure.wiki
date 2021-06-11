@@ -180,6 +180,8 @@ Model `CardLevelEffects` przechowuje informacje o efektach na [danym poziomie ka
 
 Analogicznie do [niektórych modeli](#szczegóły-implementacji-niektórych-modeli-w-django) część serializerów dziedziczy z bazowych serializerów zagnieżdżonych w funkcji. Motywacją do użycia tego mechanizmu tworzenia bazowych serializerów jest ponowne użycie kodu, wykorzystane w w module [proposed_content](https://github.com/emkarcinos/WMIAdventure/wiki/proposed_content#serializery).
 
+By lepiej zrozumieć ten mechanizm warto przeczytać tę [sekcję](#basecardinfo).
+
 ### BaseSimpleCardLevelEffectsSerializer
 
 ```python
