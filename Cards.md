@@ -40,7 +40,7 @@ Ta encja może być rozumiana jako rozszerzone-wiele-do-wielu, tj. wiążemy efe
 
 ## Szczegóły implementacji niektórych modeli w Django
 
-Niektóre modele zostały stworzone przy użyciu dość nietypowego mechanizmu tworzenia abstrakcyjnego modelu w osobnej funkcji. Motywacją do użycia tego mechanizmu jest ponowne użycie kodu, wykorzystane w w module [[proposed_content]].
+Niektóre modele zostały stworzone przy użyciu dość nietypowego mechanizmu tworzenia abstrakcyjnego modelu w osobnej funkcji. Motywacją do użycia tego mechanizmu jest ponowne użycie kodu, wykorzystane w w module [proposed_content](https://github.com/emkarcinos/WMIAdventure/wiki/proposed_content#ProposedCardInfo).
 
 ### BaseCardInfo
 
@@ -63,9 +63,11 @@ def base_card_info_factory(upload_images_to: str):
     return BaseCardInfo
 ```
 
-Abstrakcyjny model  `BaseCardInfo` jest tworzony w funkcji. Dlaczego po prostu nie zrobić modelu `BaseCardInfo`, bez żadnych funkcji? Tworzenie tego modelu w funkcji umożliwia przekazanie parametru `upload_images_to`, który ustala gdzie przechowywać obrazy kart.
+Abstrakcyjny model  `BaseCardInfo` jest tworzony w funkcji. Przechowuje on podstawowe informacje o danej karcie, jak nazwa, opis, itp.
 
-Przechowywanie obrazów dla kart proponowanych powinno być w innym miejscu niż kart, które są zaakceptowane i używane w systemie, dzięki tej funkcji jest to możliwe.
+Dlaczego po prostu nie zrobić modelu `BaseCardInfo`, bez żadnych funkcji? Tworzenie tego modelu w funkcji umożliwia przekazanie parametru `upload_images_to`, który ustala gdzie przechowywać obrazy kart.
+
+Przechowywanie obrazów dla kart proponowanych powinno być w innym miejscu niż kart, które są zaakceptowane i używane w systemie, dzięki przekazywaniu parametru `upload_images_to` do funkcji jest to możliwe.
 
 ### CardInfo
 
@@ -73,7 +75,9 @@ Przechowywanie obrazów dla kart proponowanych powinno być w innym miejscu niż
 class CardInfo(base_card_info_factory('cards/images/'))
 ```
 
-Model `CardInfo` dziedziczy wszystkie pola z abstrakcyjnego modelu [`BaseCardInfo`](#BaseCardInfo) tworzonego w funkcji `base_card_info_factory`.
+Model `CardInfo` przechowuje podstawowe informacje o danej karcie.
+
+Dziedziczy wszystkie pola z abstrakcyjnego modelu [`BaseCardInfo`](#BaseCardInfo) tworzonego w funkcji `base_card_info_factory`.
 
 ### BaseCard
 
@@ -98,14 +102,28 @@ def base_card_factory(related_card_info_class: type):
             ]
 
     return BaseCard
-
 ```
+
+Abstrakcyjny model `BaseCard` przechowuje informacje o konkretnym poziomie danej karty. 
+
+Tworzony w funkcji `base_card_factory`. Tworzenie go w funkcji umożliwia przekazanie parametru `related_card_info_class`, który ustala z jakim typem *card info* powiązany jest dany model `card`.
+
+(typy *card info*: CardInfo, ProposedCardInfo)
+
+Po co przekazywać `related_card_info_class`?
+- Model `Card` powinien być powiązany z `CardInfo`
+- Model `ProposedCard` być powiązany z modelem `ProposedCardInfo`, **nie z** `CardInfo`.
+Ustawianie odpowiednich powiązań jest możliwe dzięki `related_card_info_class`.
 
 ### Card
 
 ```python
 class Card(base_card_factory(CardInfo))
 ```
+
+Model `Card` przechowuje informacje o konkretnym poziomie danej [karty](#CardInfo)
+
+`Card` dziedziczy wszystkie pola z abstrakcyjnego modelu [`BaseCard`](#BaseCard) tworzonego w funkcji `base_card_factory`.
 
 ### BaseCardLevelEffects
 
@@ -138,8 +156,23 @@ def base_card_level_effects_factory(foreignkey_card_cls: type):
     return BaseCardLevelEffects
 ```
 
+Abstrakcyjny model  `BaseCardLevelEffects` definiuje pola przechowujące informacje o efektach na danym [poziomie karty](#Card).
+
+Jest tworzony w funkcji `base_card_level_effects_factory`. Tworzenie go w funkcji umożliwia przekazanie parametru `foreignkey_card_cls`, który ustala z jakim typem *card* powiązany jest dany model *card level effects*.
+
+(typy *card*: Card, ProposedCard)
+
+Po co przekazywać `foreignkey_card_cls`?
+- Model `CardLevelEffects` powinien być powiązany z `Card`
+- Model `ProposedCardLevelEffects` być powiązany z modelem `ProposedCard`.
+Ustawianie odpowiednich powiązań jest możliwe dzięki `related_card_info_class`.
+
 ### CardLevelEffects
 
 ```python
 class CardLevelEffects(base_card_level_effects_factory(Card))
 ```
+
+Model `CardLevelEffects` przechowuje informacje o efektach na danym poziomie. Poziomy karty to model `Card`. 
+
+`CardLevelEffects` dziedziczy wszystkie pola z abstrakcyjnego modelu [`BaseCardLevelEffects`](#BaseCardLevelEffects) tworzonego w funkcji `base_card_level_effects_factory`.
