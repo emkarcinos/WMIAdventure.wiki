@@ -5,7 +5,7 @@ W przyszłości moduł ten będzie odpowiedzialny także za obsługę proponowan
 # Spis treści
 
 * [Proponowane karty](#proponowane-karty)
-  * [Baza danych](#baza-danych-proponowane-karty)
+  * [Baza danych](#baza-danych---proponowane-karty)
   * [Modele](#modele)
   * [Serializery](#serializery)
   * [Widoki](#widoki)
