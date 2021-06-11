@@ -17,15 +17,17 @@ W przyszłości moduł ten będzie odpowiedzialny także za obsługę proponowan
 Architektura bazy danych proponowanych kart czerpie wszystko z [architektury bazy danych kart](https://github.com/emkarcinos/WMIAdventure/wiki/Cards#diagram-bazy).
 
 Różni się jedynie następującymi encjami:
-* **ProposedCardInfo** - odpowiednik [**CardInfo**](https://github.com/emkarcinos/WMIAdventure/wiki/Cards#card)
+* Zamiast [**CardInfo**](https://github.com/emkarcinos/WMIAdventure/wiki/Cards#card) mamy **ProposedCardInfo**
   
-  Przechowuje podstawowe informacje o proponowanej karcie (nazwa, opis, ...). Ma takie same atrybuty, jak [**CardInfo**](https://github.com/emkarcinos/WMIAdventure/wiki/Cards#cardinfo)
-* **ProposedCard** - odpowiednik [**Card**](https://github.com/emkarcinos/WMIAdventure/wiki/Cards#card)
+  **ProposedCardInfo** przechowuje podstawowe informacje o proponowanej karcie (nazwa, opis, ...). Ma takie same atrybuty, jak [**CardInfo**](https://github.com/emkarcinos/WMIAdventure/wiki/Cards#cardinfo)
+
+* Zamiast [**Card**](https://github.com/emkarcinos/WMIAdventure/wiki/Cards#card) mamy **ProposedCard**
   
-  Przechowuje informacje o konkretnych poziomach danej proponowanej karty. Ma takie same atrybuty, jak [**Card**](https://github.com/emkarcinos/WMIAdventure/wiki/Cards#card)
-* **ProposedCardLevelEffects** - odpowiednik [**CardLevelEffects**](https://github.com/emkarcinos/WMIAdventure/wiki/Cards#cardleveleffects)
+  **ProposedCard** Przechowuje informacje o konkretnych poziomach danej proponowanej karty. Ma takie same atrybuty, jak [**Card**](https://github.com/emkarcinos/WMIAdventure/wiki/Cards#card)
+
+* Zamiast [**CardLevelEffects**](https://github.com/emkarcinos/WMIAdventure/wiki/Cards#cardleveleffects) mamy **ProposedCardLevelEffects** 
   
-  Przechowuje informacje o efektach proponowanej karty na danym poziomie. Ma takie same atrybuty, jak [**CardLevelEffects**](https://github.com/emkarcinos/WMIAdventure/wiki/Cards#cardleveleffects)
+  **ProposedCardLevelEffects**  przechowuje informacje o efektach proponowanej karty na danym poziomie. Ma takie same atrybuty, jak [**CardLevelEffects**](https://github.com/emkarcinos/WMIAdventure/wiki/Cards#cardleveleffects)
 
 ## Modele
 
