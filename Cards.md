@@ -156,7 +156,7 @@ def base_card_level_effects_factory(foreignkey_card_cls: type):
     return BaseCardLevelEffects
 ```
 
-Abstrakcyjny model  `BaseCardLevelEffects` definiuje pola przechowujące informacje o efektach na danym [poziomie karty](#Card).
+Abstrakcyjny model  `BaseCardLevelEffects` definiuje pola przechowujące informacje o efektach na danym poziomie karty.
 
 Jest tworzony w funkcji `base_card_level_effects_factory`. Tworzenie go w funkcji umożliwia przekazanie parametru `foreignkey_card_cls`, który ustala z jakim typem *card* powiązany jest dany model *card level effects*.
 
@@ -173,6 +173,6 @@ Ustawianie odpowiednich powiązań jest możliwe dzięki `related_card_info_clas
 class CardLevelEffects(base_card_level_effects_factory(Card))
 ```
 
-Model `CardLevelEffects` przechowuje informacje o efektach na danym poziomie. Poziomy karty to model `Card`. 
+Model `CardLevelEffects` przechowuje informacje o efektach na [danym poziomie karty](#Card).
 
 `CardLevelEffects` dziedziczy wszystkie pola z abstrakcyjnego modelu [`BaseCardLevelEffects`](#BaseCardLevelEffects) tworzonego w funkcji `base_card_level_effects_factory`.
