@@ -37,3 +37,107 @@ Ta encja może być rozumiana jako rozszerzone-wiele-do-wielu, tj. wiążemy efe
 - `target` - cel, na który ten efekt zadziała - baza jest ograniczona na dwie wartości - 1, jako cel na gracza i 2 jako cel na przeciwnika.
 - `power` - moc efektu
 - `range` - 'losowość' efektu - ostateczna wartość efektu będzie z przedziału `(power - range), (power + range)` - więcej w [Battle - Wyliczanie mocy efektu](https://github.com/emkarcinos/WMIAdventure/wiki/Battle#wyliczanie-mocy-efektu)
+
+## Szczegóły implementacji niektórych modeli w Django
+
+Niektóre modele zostały stworzone przy użyciu dość nietypowego mechanizmu tworzenia abstrakcyjnego modelu w osobnej funkcji. Motywacją do użycia tego mechanizmu jest ponowne użycie kodu, wykorzystane w w module [[proposed_content]].
+
+### BaseCardInfo
+
+```python
+class BaseCardInfo(models.Model):
+    """
+    Stores generic information about card (name, tooltip, etc ...).
+    """
+
+    class Meta:
+        abstract = True
+
+    name = models.CharField(max_length=50, unique=True, help_text="Displayed card's name. Must be unique.")
+    tooltip = models.TextField(help_text="Card's description. Gets displayed together with the card as a tooltip.")
+    image = models.ImageField(upload_to=upload_images_to, null=True, blank=True,
+                              help_text="An image. We don't really"
+                                        "know what should that be.")
+    subject = models.CharField(max_length=50, null=True,
+                               help_text="Subject name. In the future this field will be an"
+                                         " id pointing to Subject object.")
+
+```
+
+
+### CardInfo
+
+```python
+class CardInfo(base_card_info_factory('cards/images/'))
+```
+
+### BaseCard
+
+```python
+class BaseCard(models.Model):
+    """
+    This may be understood as coupling card's basic info (like name, tooltip) with appropriate levels,
+    that is, if we create a card's info model, we create multiple cards depending on how many levels the card
+    may have.
+    """
+
+    info = models.ForeignKey(related_card_info_class, related_name='levels', unique=False, on_delete=models.CASCADE)
+    level = models.ForeignKey(CardLevel, unique=False, on_delete=models.CASCADE)
+    next_level_cost = models.IntegerField(null=True, validators=[MinValueValidator(0),
+                                                                 MaxValueValidator(100)])
+
+    class Meta:
+        abstract = True
+
+        """
+        This makes (info, level) unique
+        """
+        constraints = [
+            models.UniqueConstraint(fields=['info', 'level'],
+                                    name=f'unique_{related_card_info_class.__name__}_level')
+        ]
+```
+
+### Card
+
+```python
+class Card(base_card_factory(CardInfo))
+```
+
+### BaseCardLevelEffects
+
+```python
+class BaseCardLevelEffects(models.Model):
+    """
+    This is like an extended many-to-many relation in databases.
+    Couples card objects with its effects.
+    """
+
+    class Meta:
+        abstract = True
+
+    class Target(models.IntegerChoices):
+        """
+        Possible targets.
+        """
+        PLAYER = 1
+        OPPONENT = 2
+
+    card = models.ForeignKey(foreignkey_card_cls, related_name='effects', unique=False, on_delete=models.CASCADE)
+    card_effect = models.ForeignKey(CardEffect, unique=False, on_delete=models.CASCADE)
+    # This isn't unique even as a pair with card, as a single card on a given level '
+    # may have multiple of the same effect.
+    target = models.IntegerField(choices=Target.choices, default=Target.OPPONENT)
+    power = models.IntegerField(null=True, validators=[MinValueValidator(0),
+                                                       MaxValueValidator(100)])
+    # Range defines how the power attribute will vary in card logic.
+    # So an actual power will be randomized from range (power - range, power + range)
+    range = models.FloatField(null=True, validators=[MinValueValidator(0),
+                                                     MaxValueValidator(100)])
+```
+
+### CardLevelEffects
+
+```python
+class CardLevelEffects(base_card_level_effects_factory(Card))
+```
