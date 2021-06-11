@@ -194,7 +194,7 @@ def base_simple_card_lvl_efcts_ser_factory(card_level_effects_model: type):
 ```
 
 Parametr `card_level_effects_model` określa, jakiego typu będzie serializowany obiekt.
-(Możliwe typy: [CardLevelEffects](#card-level-effects), [ProposedCardLevelEffects](https://github.com/emkarcinos/WMIAdventure/wiki/proposed_content#proposedcardleveleffects))
+(Możliwe typy: [CardLevelEffects](#cardleveleffects), [ProposedCardLevelEffects](https://github.com/emkarcinos/WMIAdventure/wiki/proposed_content#proposedcardleveleffects))
 
 ### SimpleCardLevelEffectsSerializer
 
@@ -245,15 +245,6 @@ Dziedziczy wszystkie reguły serializacji z [BaseSimpleCardSerializer](#BaseSimp
 
 ```python
 def base_whole_card_serializer_factory(card_info_cls: type, simple_card_ser: type):
-    """
-    Creates base serializer managing serialization of given card model as a whole. Packs all the
-    information scattered across many models in one serializer.
-
-    :param card_info_cls: Concrete card info model class which you want to serialize as a whole. See: cards.models.base_card_info_factory
-    :param simple_card_ser: Subclass of BaseSimpleCardSerializer. See: base_simple_card_serializer_factory
-    :return: BaseWholeCardSerializer
-    """
-
     class BaseWholeCardSerializer(serializers.ModelSerializer):
         """
         (De)Serializes Card as a whole, packs all the information scattered across many models in one serializer.
@@ -277,96 +268,30 @@ def base_whole_card_serializer_factory(card_info_cls: type, simple_card_ser: typ
             fields = ['id', 'name', 'subject', 'image', 'tooltip', 'levels']
 
         def validate(self, attrs):
-            """
-            Validate that all effects which should have modifiers values have them.
-            """
-
-            for card_data in attrs.get("levels", []):
-                for effect_data in card_data.get("effects"):
-                    card_effect = effect_data.get("card_effect")
-                    power = effect_data.get("power"),
-                    range_ = effect_data.get("range")
-                    validate_effect_modifiers(card_effect, power, range_)
-
-            return super(BaseWholeCardSerializer, self).validate(attrs)
+            ...
 
         def create(self, validated_data):
-            self._before_create_validation(validated_data)
-
-            info = card_info_cls.objects.create(
-                name=validated_data.get('name'),
-                tooltip=validated_data.get('tooltip'),
-                image=validated_data.get('image', None),
-                subject=validated_data.get('subject')
-            )
-            info.save()
-
-            for card_data in validated_data.get("levels"):
-                card = info.levels.create(
-                    level=card_data.get("level"),
-                    next_level_cost=card_data.get("next_level_cost"),
-                )
-                for effect_data in card_data.get("effects"):
-                    card.effects.create(
-                        card_effect=effect_data.get("card_effect"),
-                        target=effect_data.get("target", CardLevelEffects.Target.OPPONENT),
-                        power=effect_data.get("power"),
-                        range=effect_data.get("range")
-                    )
-
-            return info
+            ...
 
         def update(self, instance, validated_data):
-            instance.name = validated_data.get('name', instance.name)
-            instance.tooltip = validated_data.get('tooltip', instance.tooltip)
-            instance.image = validated_data.get('image', instance.image)
-            instance.subject = validated_data.get('subject')
-
-            cards_data = validated_data.get("levels", None)
-            if cards_data:
-                instance.levels.all().delete()
-
-                for card_data in cards_data:
-                    card = instance.levels.create(
-                        level=card_data.get("level"),
-                        next_level_cost=card_data.get("next_level_cost"),
-                    )
-                    for effect_data in card_data.get("effects"):
-                        card.effects.create(
-                            card_effect=effect_data.get("card_effect"),
-                            target=effect_data.get("target", CardLevelEffects.Target.OPPONENT),
-                            power=effect_data.get("power"),
-                            range=effect_data.get("range")
-                        )
-            instance.save()
-
-            return instance
+            ...
 
         def _validate_levels_provided(self, validated_data):
-            """
-            Validates if levels data is provided.
-            :param validated_data: Data validated in serializer.
-            :return: None.
-            :raises: ValidationError if levels are not not provided in validated data.
-            """
-
-            if validated_data.get("levels") is None or len(validated_data.get("levels")) == 0:
-                raise serializers.ValidationError("levels are required during card creation.")
+            ...
 
         def _before_create_validation(self, validated_data):
-            """
-            This method should be called at the top of create method to validate data before creation.
-            :param validated_data: Data validated by serializer passed to create method.
-            :return: None.
-            :raises: ValidationError if creation conditions are not met.
-            """
-
-            self._validate_levels_provided(validated_data)
+            ...
 
     return BaseWholeCardSerializer
 ```
 
+Określa reguły (de)serializacji karty jako całości - agreguje wszystkie informacje rozsiane po wielu modelach.
 
+Parametry funkcji `base_whole_card_serializer_factory`:
+
+- `card_info_cls` - określa jaki model card info będzie serializowany. Dostępne typy: [CardInfo](#cardinfo), [ProposedCardInfo](https://github.com/emkarcinos/WMIAdventure/wiki/proposed_content#proposedcardinfo)
+
+- `simple_card_ser` - określa jaki serializer będzie użyty do (de)serializowania modeli card. Dostępne serializery: [SimpleCardSerializer](#SimpleCardSerializer), [SimpleCardSerializer](https://github.com/emkarcinos/WMIAdventure/wiki/proposed_content#SimpleCardSerializer)
 
 ### WholeCardSerializer
 
@@ -386,3 +311,5 @@ class WholeCardSerializer(base_whole_card_serializer_factory(CardInfo, SimpleCar
     See: base_whole_card_serializer_factory
     """
 ```
+
+Dziedziczy wszystkie reguły serializacji z [BaseWholeCardSerializer](#BaseWholeCardSerializer).
