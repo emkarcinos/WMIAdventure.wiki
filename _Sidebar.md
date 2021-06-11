@@ -12,7 +12,7 @@ Dokumentacja
     * [[Battle]]
     * [[Cards]]
     * [[IngameUsers]]
-    * [[proposed_card]]
+    * [[proposed_content]]
 - [[Frontend]]
   - [[Stylowanie]]
   - Pages:
