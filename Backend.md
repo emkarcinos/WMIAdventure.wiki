@@ -85,3 +85,7 @@ Do testów powstała klasa Creator, która tworzy wiele obiektów potrzebnych do
 Appka przechowująca modele kart.
 
 ## [[Users]]
+
+## [[proposed_content]]
+
+Moduł odpowiedzialny za obsługę proponowanych treści tworzonych w edytorach.
