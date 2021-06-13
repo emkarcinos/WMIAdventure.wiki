@@ -14,6 +14,8 @@ W przyszłości moduł ten będzie odpowiedzialny także za obsługę proponowan
 
 ## Baza danych - Proponowane karty 
 
+![](images/backend/diagrams/proposed_cards_dbdiagram.svg)
+
 Architektura bazy danych proponowanych kart czerpie wszystko z [architektury bazy danych kart](https://github.com/emkarcinos/WMIAdventure/wiki/Cards#diagram-bazy).
 
 Różni się jedynie następującymi encjami:
