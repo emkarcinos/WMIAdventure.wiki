@@ -18,7 +18,7 @@ Dokumentacja
   - [[Instrukcja uruchamiania]]
   - [[Struktura plików]]
   - [[Moduły]]
-  - Pages:
+  - Komponenty:
      - [[Komponent CardsCreator]]
         - Atoms:
           - [[CardDescribeInputs]]
