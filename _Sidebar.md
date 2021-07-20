@@ -15,6 +15,9 @@ Dokumentacja
     * [[proposed_content]]
 - [[Frontend]]
   - [[Narzędzia]]
+  - [[Instrukcja uruchamiania]]
+  - [[Struktura plików]]
+  - [[Moduły]]
   - Pages:
      - [[Komponent CardsCreator]]
         - Atoms:
