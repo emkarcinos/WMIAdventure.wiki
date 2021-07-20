@@ -14,7 +14,7 @@ Dokumentacja
     * [[IngameUsers]]
     * [[proposed_content]]
 - [[Frontend]]
-  - [[Stylowanie]]
+  - [[Narzędzia]]
   - Pages:
      - [[Komponent CardsCreator]]
         - Atoms:
