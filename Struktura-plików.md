@@ -2,6 +2,8 @@
 
 ## Główny katalog
 
+## Katalog źródłowy
+
 ```
 /src
     /assets
@@ -32,3 +34,13 @@
 * **reportWebVitals.js** - plik konfiguracyjny do PWA
 * **setupTests.js** - plik konfiguracyjny do testów jednostkowych
 
+## Struktura komponentów
+
+```
+/pages
+    /administration
+    /creative
+    /entertainment
+```
+
+Komponenty stron, dzielą się na strefy.
