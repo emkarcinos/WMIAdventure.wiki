@@ -11,12 +11,12 @@
  
 ## Npm modules
 **Npm** pomaga w zarządzaniu bibliotekami *js* -
-[dokumentacja](https://docs.npmjs.com/)
+[dokumentacja](https://docs.npmjs.com/).
 
 ## Styled-components
 **Styled-components** pozwala wygodnie stylować aplikację łącząc *js* ze składnią *css* - 
-[dokumentacja](https://styled-components.com/docs)
+[dokumentacja](https://styled-components.com/docs).
 
 ## Eslint
 **Eslint** pomaga zachować porządek w kodzie za pomocą dodatkowych reguł - 
-[dokumentacja](https://eslint.org/docs/user-guide/)
+[dokumentacja](https://eslint.org/docs/user-guide/).
