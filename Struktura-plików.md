@@ -43,7 +43,7 @@
     /entertainment
 ```
 
-Komponenty stron, dzielą się na strefy.
+Komponenty stron, dzielą się na strefy;
 * **/administration** - administracyjna, zawierająca komponenty dotyczące administracji
 * **/creative** - kreatywna, zawierająca komponenty dotyczące tworzenia treści do aplikacji
 * **/entertainment** - publiczna, zawierająca elementy grywalne dla użytkowników
