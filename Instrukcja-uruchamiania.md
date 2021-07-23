@@ -6,4 +6,4 @@ Oficjalna domena: [wmi-adventure.pl](wmi-adventure.pl)
 
 Środowisko deweloperskie: 
 1. `docker build -t wmiadventure_frontend` (przy pierwszym uruchomieniu) 
-2. `docker run wmiadventure_frontend w katalogu frontend`
+2. `docker run wmiadventure_frontend` w katalogu frontend
