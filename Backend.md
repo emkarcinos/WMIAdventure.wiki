@@ -5,7 +5,7 @@ Budowanie:
 ```cmd
 docker build -t wmiadventure_backend .
 ```
-Jeżeli chcemy podłączyć się do serwera bazodanowego hostowanego poza naszą maszyną możemy przekazać dodatkowe argumenty:
+Jeżeli chcemy podłączyć się do serwera bazodanowego hostowanego poza naszą maszyną możemy przekazać dodatkowe argumenty (za pomocą składni: `--build-arg ZMIENNA=WARTOSC`):
 ```cmd
 DB_ADDRESS=adres - Adres bazy danych PostgreSQL (Inne bazy nie są wspierane)
 DB_PORT - Port bazy danych - domyślnie ustawiony na 5432.
