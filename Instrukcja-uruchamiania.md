@@ -4,4 +4,4 @@ Oficjalna domena: [wmi-adventure.pl](wmi-adventure.pl)
 
 Środowisko testowe: [http://wmiadventure.westeurope.cloudapp.azure.com/](http://wmiadventure.westeurope.cloudapp.azure.com/)
 
-Środowisko deweloperskie: **npm install** (przy pierwszym uruchomieniu) & **npm run start** w katalogu *frontend*.
+Środowisko deweloperskie: **docker build -t wmiadventure_frontend .** (przy pierwszym uruchomieniu) & **docker run wmiadventure_frontend** w katalogu *frontend*.
