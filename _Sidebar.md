@@ -14,10 +14,7 @@ Dokumentacja
     * [[IngameUsers]]
     * [[proposed_content]]
 - [[Frontend]]
-  - [[Narzędzia]]
-  - [[Instrukcja uruchamiania]]
   - [[Struktura plików]]
-  - [[Moduły]]
   - Komponenty:
      - [[Komponent CardsCreator]]
         - Atoms:
