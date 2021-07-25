@@ -14,7 +14,7 @@ Komendy dla środowiska deweloperskiego w katalogu *WMIAdventure/WMIAdventure/fr
 
 ### Bez dockera
 
-1. Jeśli nie mamy, instalujemy *node js* [link](https://nodejs.org/en/download/)
-2. Podrzebny również *npm* [link](https://nodejs.org/en/download/)
+1. Jeśli nie mamy, instalujemy *node js* - [link](https://nodejs.org/en/download/)
+2. Podrzebny również *npm* - [link](https://nodejs.org/en/download/)
 3. `npm install` (przy pierwszym uruchomieniu)
 4. `npm start`
