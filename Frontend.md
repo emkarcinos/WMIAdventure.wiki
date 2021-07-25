@@ -17,7 +17,9 @@ Komendy dla środowiska deweloperskiego w katalogu *WMIAdventure/WMIAdventure/fr
 1. Jeśli nie mamy, instalujemy *node js* - [link](https://nodejs.org/en/download/)
 2. Podrzebny również *npm* - [link](https://nodejs.org/en/download/)
 3. `npm install` (przy pierwszym uruchomieniu)
-4. `npm start`
+4. `npm start`  
+
+**Uwaga:** Aby w tym przypadku aplikacja pobierała dane należy uruchomić również warstwę *backend*.
 
 ## Narzędzia
 
