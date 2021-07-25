@@ -1,5 +1,10 @@
 # Narzędzia
 
+## Node js
+
+**Node js** to *javascript*, którego możemy używać poza przeglądarką - 
+[dokumentacja](https://nodejs.org/en/docs/)
+
 ## React
 
 **React** to biblioteka *js*, którą używamy do budowania frontendu Wmi Adventure -
