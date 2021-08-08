@@ -11,7 +11,7 @@ Oficjalna domena: [wmi-adventure.pl](wmi-adventure.pl)
 #### Docker
 
 Komendy dla środowiska deweloperskiego w katalogu *WMIAdventure/WMIAdventure/frontend/*: 
-1. `docker build -t wmiadventure_frontend` (przy pierwszym uruchomieniu) 
+1. `docker build -t wmiadventure_frontend .` (przy pierwszym uruchomieniu) 
 2. `docker run wmiadventure_frontend`  
 
 #### Bez dockera
