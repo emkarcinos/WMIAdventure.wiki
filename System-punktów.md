@@ -71,29 +71,26 @@ Formuła `f(level)` - ile punktów musi mieć gracz, by osiągnąć dany `level`
 
 | Level, na którym jest gracz | Ile trzeba zdobyć punktów, by zdobyć kolejny poziom |
 | --- | --- |
-| --- | --- |
-| --- | --- |
-| --- | --- |
-
-* Bedac na levelu 1 trzeba zdobyc 10 pkt, by wbic na level 2
-* Bedac na levelu 2 trzeba zdobyc 10 pkt, by wbic na level 3
-* Bedac na levelu 3 trzeba zdobyc 10 pkt, by wbic na level 4
-* Bedac na levelu 4 trzeba zdobyc 20 pkt, by wbic na level 5
-* Bedac na levelu 5 trzeba zdobyc 30 pkt, by wbic na level 6
-* Bedac na levelu 6 trzeba zdobyc 50 pkt, by wbic na level 7
-* Bedac na levelu 7 trzeba zdobyc 80 pkt, by wbic na level 8
-* Bedac na levelu 8 trzeba zdobyc 130 pkt, by wbic na level 9
-* Bedac na levelu 9 trzeba zdobyc 210 pkt, by wbic na level 10
-* Bedac na levelu 10 trzeba zdobyc 410 pkt, by wbic na level 11
-* Bedac na levelu 11 trzeba zdobyc 430 pkt, by wbic na level 12
-* Bedac na levelu 12 trzeba zdobyc 450 pkt, by wbic na level 13
-* Bedac na levelu 13 trzeba zdobyc 470 pkt, by wbic na level 14
-* ...
-* Bedac na levelu 18 trzeba zdobyc 570 pkt, by wbic na level 19
-* Bedac na levelu 19 trzeba zdobyc 590 pkt, by wbic na level 20
-* Bedac na levelu 20 trzeba zdobyc 610 pkt, by wbic na level 21
-* Bedac na levelu 21 trzeba zdobyc 630 pkt, by wbic na level 22
-* Bedac na levelu 22 trzeba zdobyc 650 pkt, by wbic na level 23
-* ...
+| 1| 10|
+| 2| 10|
+| 3| 10 |
+| 4| 20|
+| 5 | 30 |
+| 6 | 50 |
+| 7 | 80 |
+| 8 | 130 |
+| 9 | 210 |
+| 10| 410 |
+| 11| 430 |
+| 12| 450 |
+| 13| 470 |
+| ... | ... |
+| 18 | 570|
+| 19 |590 |
+| 20 | 610|
+| 21 |630 |
+| 22 |650 |
+| 23 |670 |
+| ... | ... |
 
 Formuła daje dość zrównoważoną ścieżkę rozwoju. Na początku wymagane jest mało punktów, z czasem zdobywanie kolejnych poziomów jest coraz cięższe, ale nie zbyt ciężkie. Od 10 poziomu trudność levelowania rośnie liniowo.
