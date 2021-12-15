@@ -7,6 +7,7 @@
 
 Dokumentacja
 
+- [[System punktów]]
 - [[API]]
 - [[Backend]]
     * [[Battle]]
