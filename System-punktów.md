@@ -34,7 +34,7 @@ Punkty zdobywamy za:
 | `rezultat` | Zdobyte punkty |
 | --- | --- |
 | WYGRANA | `c + round(sqrt(lvl1)) + lvl2` |
-| REMIS | `floor(lvl2)` |
+| REMIS | `floor(sqrt(lvl2))` |
 | PRZEGRANA | `0` |
 
 `c` to parametr, który będziemy dostrajać tak, by wygrana dawała odpowiednią liczbę punktów. Aktualnie `c = 6`.
