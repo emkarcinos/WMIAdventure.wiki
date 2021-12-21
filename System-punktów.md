@@ -49,9 +49,9 @@ Na wysokim poziomie nie będzie zbyt łatwo, ponieważ poziom `lvl1` jest pierwi
 
 ### Edytor Kart
 
-- stworzenie karty, która została zaakceptowana - `100` punktów
+- stworzenie karty, która została zaakceptowana - `200` punktów
 
-- edycja karty, która została zaakceptowana - `50` punktów
+- edycja karty, która została zaakceptowana - `200` punktów
 
 ## Liczba punktów na dany poziom
 
