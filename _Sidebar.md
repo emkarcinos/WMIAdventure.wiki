@@ -9,6 +9,7 @@ Dokumentacja
 
 - [[System punktów]]
 - [[API]]
+- [[SSL]]
 - [[Backend]]
     * [[Battle]]
     * [[Cards]]
