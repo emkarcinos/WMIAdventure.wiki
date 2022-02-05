@@ -18,7 +18,7 @@ Potrzebujemy:
 - Budujemy frontend: `docker-compose -f docker-compose-dev.yml build wmiadventure-frontend` i czekamy.
 - `docker-compose -f docker-compose-dev.yml up wmiadventure-frontend certbot`. Jeżeli wszystko poszło jak trzeba, dostaniemy komunikat `Successfully received certificate.`
 - Jeżeli zmieniamy domyślny serwer developerski / produkcyjny, musimy też zaktualizować ścieżki do certyfikatów w `Dockerfile.(dev|prod)` dla backendu. Podmieniamy adres hosta ze ścieżek na nowy. Warto też zacommitować zmiany zrobione w `docker-compose`.
-- Cofamy zmiany z `nginx.conf`. Musimy teraz podmienić ścieżki dla certyfikatów w `ssl_certificate` i `ssl_certificate_key` na adresy nowego hosta
+- Cofamy zmiany z `nginx.conf`. Musimy teraz podmienić ścieżki dla certyfikatów w `ssl_certificate`, `ssl_certificate_key` i `server_name` na adresy nowego hosta
 - Przebudowujemy obraz frontendu (`docker-compose -f docker-compose-dev.yml build wmiadventure-frontend`)
 - Jeżeli wszystko poszło w porządku, to przy uruchomieniu frontendu `docker-compose -f docker-compose-dev.yml up wmiadventure-frontend` nie powinniśmy dostać żadnych błędów i odwiedzenie hosta w przeglądarce powinno przekierować nas na HTTPS.
 - Warto ustawić cronjoba, żeby certyfikaty odświeżały się co jakiś czas. Certyfikaty z letsencrypt są ważne przez 3 miesiące, ale można je w dowolnym momencie odświeżyć. Przykłądowy cron dla proda: `0 5 1 */2 * /usr/bin/docker-compose -f /home/runner/WMIAdventure/WMIAdventure/docker-compose-prod.yml up certbot`
